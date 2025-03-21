@@ -1,0 +1,13 @@
+#!/bin/sh
+
+commit_date() {
+  git log -n1 --pretty=%aI "$1"
+}
+
+dated_branches() {
+  for b in $(git branch -q --format="%(refname)" | grep -v '(HEAD detached from'); do
+    echo "$(commit_date "$b") $b"
+  done
+}
+
+dated_branches | sort -rn | cut -d' ' -f2 | sed 's|refs/heads/||g'
